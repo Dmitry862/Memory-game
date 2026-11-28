@@ -34,4 +34,4 @@
 
 ### Screenshots
 
-![Memory Game](./screenshots/game.png)
+![Memory Game](./images/screenshot_memory-gme.jpg)
