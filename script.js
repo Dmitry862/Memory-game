@@ -63,6 +63,13 @@ const hardOption = createElement(
   'Мастер спорта',
 );
 hardOption.value = 12;
+const extraOption = createElement(
+  'option',
+  'select.level',
+  null,
+  'Мастер спорта меэжународного класса',
+);
+extraOption.value = 18;
 const movesElement = createElement(
   'p',
   '.game_info',
@@ -152,7 +159,7 @@ function createGameCards() {
   shuffle(gameCards);
   gameCards.forEach((symbol) => {
     const card = document.createElement('button');
-    card.textContent = '?';
+    // card.textContent = '?';
     card.dataset.symbol = symbol;
     card.classList.add('BTN');
     cards.appendChild(card);
