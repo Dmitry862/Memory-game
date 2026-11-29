@@ -5,7 +5,7 @@
   margin: 0 auto;
 }
 body {
-  min-height: 100dvh;
+  min-height: 100vh;
   background-image: url(./images/QSL.jpeg);
   background-size: cover;
   background-position: center;
@@ -22,7 +22,7 @@ body::before {
 .wrapper {
   max-width: 1440px;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
@@ -215,9 +215,9 @@ img {
 
 footer {
   display: flex;
-  /* justify-content: center; */
   align-items: center;
   width: 100%;
+  margin-bottom: 20px;
 }
 .footer_link {
   display: flex;
@@ -240,6 +240,9 @@ footer {
 }
 
 @media (max-width: 650px) {
+  .cardPlace {
+    margin-top: 50px;
+  }
   .title_text,
   .memory_text,
   .modal_content_text,
@@ -251,6 +254,7 @@ footer {
     width: 90%;
     flex-direction: column;
     gap: 10px;
+    margin-top: 2rem;
   }
   .copy_right,
   .footer_text,
