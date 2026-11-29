@@ -305,15 +305,9 @@ const footerContacts = createElement(
   'a',
   '.footer_link',
   'footer_contacts',
-  '',
+  'Created by RK3TT',
 );
 footerContacts.appendChild(telegramIcon);
 footerContacts.setAttribute('href', 'https://t.me/dmitryft950');
 footerContacts.target = '_blank';
 footerContacts.rel = 'noopener noreferrer';
-const linkText = createElement(
-  'p',
-  '.footer_link',
-  'link_text',
-  'Created by RK3TT',
-);

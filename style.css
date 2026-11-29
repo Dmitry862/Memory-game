@@ -226,7 +226,11 @@ footer {
   object-fit: contain;
 }
 .footer_text,
-.link_text {
+.footer_contacts {
   font-size: 20px;
   color: blue;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
 }
