@@ -31,6 +31,7 @@ function createElement(tag, parent, classlist = null, text = '') {
 
 // создание элементов
 createElement('div', 'body', 'wrapper');
+const gameInfo = createElement('div', '.wrapper', 'game_info');
 createElement('div', 'div.wrapper', 'cardPlace');
 const modalWindow = createElement('div', 'div.wrapper', 'modal');
 const modalContent = createElement('div', '.modal', 'modal_content');
@@ -45,7 +46,6 @@ const winTitle = createElement('p', '.win_content', 'win_title');
 const winMessage = createElement('p', '.win_content', 'win_message');
 const winByeMessage = createElement('p', '.win_content', 'win_bye_message');
 const winButton = createElement('p', '.win_content', 'win_btn');
-const gameInfo = createElement('div', '.wrapper', 'game_info');
 const levelSelect = createElement('select', '.game_info', 'level');
 const easyOption = createElement('option', 'select.level', null, '1й разряд');
 easyOption.value = 4;
@@ -287,3 +287,33 @@ function resetGame() {
   console.log(cards.children.length);
   showAllCards();
 }
+
+// footer
+const footer = createElement('footer', '.wrapper', 'footer');
+const telegramIcon = new Image();
+telegramIcon.src = './images/telegram.png';
+telegramIcon.alt = 'telegram';
+const copyRight = createElement('div', '.footer', 'copy_right');
+const footerText = createElement(
+  'p',
+  '.copy_right',
+  'footer_text',
+  '©2026 Memory game',
+);
+const footerLink = createElement('div', '.footer', 'footer_link');
+const footerContacts = createElement(
+  'a',
+  '.footer_link',
+  'footer_contacts',
+  '',
+);
+footerContacts.appendChild(telegramIcon);
+footerContacts.setAttribute('href', 'https://t.me/dmitryft950');
+footerContacts.target = '_blank';
+footerContacts.rel = 'noopener noreferrer';
+const linkText = createElement(
+  'p',
+  '.footer_link',
+  'link_text',
+  'Created by RK3TT',
+);

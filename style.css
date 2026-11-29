@@ -21,8 +21,10 @@ body::before {
 }
 .wrapper {
   max-width: 1440px;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -64,6 +66,8 @@ body::before {
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
   perspective: 1000px;
+  flex: 1;
+  align-content: start;
 }
 .card-back,
 .card-front {
@@ -85,7 +89,7 @@ body::before {
 .BTN {
   border-radius: 15px;
   width: 100%;
-  height: 100%;
+  /* height: 100%; */
   cursor: pointer;
   transition: transform 0.6s ease;
   font-size: 50px;
@@ -203,4 +207,26 @@ img {
   font-size: 1.75rem;
   padding: 1rem;
   font-style: italic;
+}
+
+footer {
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  width: 100%;
+}
+.footer_link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer_contacts img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.footer_text,
+.link_text {
+  font-size: 20px;
+  color: blue;
 }
