@@ -134,7 +134,6 @@ levelSelect.addEventListener('change', (e) => {
 
 //функция создание карточек
 const arrayOfUniqCards = [
-  'cat.jpg',
   'r3tig.jpg',
   'r3tm_Ksusha.jpg',
   'r3tm.jpg',
@@ -146,6 +145,13 @@ const arrayOfUniqCards = [
   'ru3t.jpg',
   'rw3tn_u3t_tig_j3t_tfg.jpg',
   'rw3tn.jpg',
+  'tn_tlz.jpg',
+  'rk3t_pessage.jpg',
+  'antenna_430.jpg',
+  '1.jpg',
+  '2.jpg',
+  '3.jpg',
+  'cat.jpg',
 ];
 const gameCards = [];
 
@@ -153,7 +159,9 @@ const cards = document.querySelector('.cardPlace');
 
 function createGameCards() {
   gameCards.length = 0;
-  arrayOfUniqCards.slice(0, pairsCount).forEach((el) => {
+  const copyOfUniqCards = [...arrayOfUniqCards];
+  shuffle(copyOfUniqCards);
+  copyOfUniqCards.slice(0, pairsCount).forEach((el) => {
     if (el) {
       gameCards.push(el, el);
     } else return;
@@ -161,7 +169,6 @@ function createGameCards() {
   shuffle(gameCards);
   gameCards.forEach((symbol) => {
     const card = document.createElement('button');
-    // card.textContent = '?';
     card.dataset.symbol = symbol;
     card.classList.add('BTN');
     cards.appendChild(card);
