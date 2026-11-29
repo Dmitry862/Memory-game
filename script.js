@@ -120,10 +120,12 @@ winButton.addEventListener('click', (e) => {
 levelSelect.addEventListener('change', (e) => {
   pairsCount = Number(e.target.value);
   if (pairsCount === 12) {
-    cards.style.gridTemplateColumns = 'repeat(6,1fr)';
+    cards.classList.remove('grid-four');
+    cards.classList.add('grid-six');
     cards.style.maxWidth = '1062px';
   } else {
-    cards.style.gridTemplateColumns = 'repeat(4,1fr)';
+    cards.classList.remove('grid-six');
+    cards.classList.add('grid-four');
     cards.style.maxWidth = '708px';
   }
 

@@ -5,7 +5,7 @@
   margin: 0 auto;
 }
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   background-image: url(./images/QSL.jpeg);
   background-size: cover;
   background-position: center;
@@ -67,6 +67,12 @@ body::before {
   perspective: 1000px;
   flex: 1;
   align-content: start;
+}
+.grid-six {
+  grid-template-columns: repeat(6, 1fr);
+}
+.grid-four {
+  grid-template-columns: repeat(4, 1fr);
 }
 .card-back,
 .card-front {
@@ -274,5 +280,8 @@ footer {
   .win_bye_message {
     font-size: 16px;
     padding: 0.3rem;
+  }
+  .grid-six {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
