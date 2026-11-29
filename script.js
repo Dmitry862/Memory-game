@@ -7,7 +7,7 @@ let firstCard = null,
   moves = 0,
   isGameOver = false,
   pairsCount = 4;
-const FLIP_DELAY = 800;
+const FLIP_DELAY = 1200;
 
 //функция создания элемента
 function createElement(tag, parent, classlist = null, text = '') {
@@ -326,3 +326,12 @@ footerContacts.appendChild(telegramIcon);
 footerContacts.setAttribute('href', 'https://t.me/dmitryft950');
 footerContacts.target = '_blank';
 footerContacts.rel = 'noopener noreferrer';
+
+// функция предварительной загрузки изображений
+const promise1 = Promise.resolve('яблоко');
+const promise2 = Promise.resolve('груша');
+const promise3 = Promise.resolve('апельсин');
+
+Promise.all([promise1, promise2, promise3]).then((result) => {
+  console.log(result);
+});
