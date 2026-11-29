@@ -119,7 +119,13 @@ winButton.addEventListener('click', (e) => {
 //выбор уровня сложности
 levelSelect.addEventListener('change', (e) => {
   pairsCount = Number(e.target.value);
-  if (pairsCount === 12) {
+  if (pairsCount === 18) {
+    cards.classList.remove('grid-four');
+    cards.classList.remove('grid-six');
+    cards.classList.add('grid-nine');
+    cards.style.maxWidth = '1593px';
+  } else if (pairsCount === 12) {
+    cards.classList.remove('grid-nine');
     cards.classList.remove('grid-four');
     cards.classList.add('grid-six');
     cards.style.maxWidth = '1062px';

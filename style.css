@@ -74,6 +74,10 @@ body::before {
 .grid-four {
   grid-template-columns: repeat(4, 1fr);
 }
+.grid-nine {
+  grid-template-columns: repeat(9, 1fr);
+  max-width: 1593px;
+}
 .card-back,
 .card-front {
   position: absolute;
@@ -285,7 +289,8 @@ footer {
     font-size: 16px;
     padding: 0.3rem;
   }
-  .grid-six {
+  .grid-six,
+  .grid-nine {
     grid-template-columns: repeat(4, 1fr);
   }
 }
