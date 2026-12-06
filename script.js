@@ -97,7 +97,7 @@ winTitle.textContent = 'You Win!';
 winMessage.textContent =
   'Отличная работа! Поздравляю! Все пары найдены! Память не подвела. Как и в эфире здесь важны терпение, внимание и немного удачи. Здорово, что мы снова встретились, пусть и за карточной игрой. ';
 winByeMessage.textContent =
-  'Ну а если все уровни пройдены или просто надоели рожи на фото, то 73!Удачи!Пока ;-)';
+  'Ну а если надоели рожи на фото, то 73!Удачи!Пока ;-)';
 winButton.textContent = 'Сыграем еще раз?';
 
 // клик на кнопке начала и конца игры
@@ -197,7 +197,6 @@ function shuffle(array) {
   return array;
 }
 createGameCards();
-showAllCards();
 
 //функция показа всех карточек
 function showAllCards() {
@@ -259,7 +258,7 @@ function checkMatch() {
       firstCard = null;
       secondCard = null;
       isLocked = false;
-      if (matched === pairsCount) {
+      if (matched === pairsCount && pairsCount < 18) {
         confirmSound.currentTime = 0;
         confirmSound.play();
         isGameOver = true;
@@ -327,11 +326,34 @@ footerContacts.setAttribute('href', 'https://t.me/dmitryft950');
 footerContacts.target = '_blank';
 footerContacts.rel = 'noopener noreferrer';
 
-// функция предварительной загрузки изображений
-const promise1 = Promise.resolve('яблоко');
-const promise2 = Promise.resolve('груша');
-const promise3 = Promise.resolve('апельсин');
+//загрузка изображений в начале игры
+function preLoadImage(file) {
+  const loadFilePromise = new Promise((resolve, reject) => {
+    const newImg = new Image();
+    newImg.addEventListener('load', function () {
+      resolve();
+    });
+    newImg.addEventListener('error', function () {
+      reject('Error');
+    });
+    newImg.src = `./images/friends/${file}`;
+  });
 
-Promise.all([promise1, promise2, promise3]).then((result) => {
-  console.log(result);
-});
+  return loadFilePromise;
+}
+async function initializeGame() {
+  const imagePromises = arrayOfUniqCards.map((file) => {
+    return preLoadImage(file);
+  });
+  const imagesLoaded = await Promise.allSettled(imagePromises);
+  let isImagesLoaded = false;
+  const hasFailedImages = imagesLoaded.some((el) => {
+    return el.status === 'rejected';
+  });
+  if (hasFailedImages) {
+    console.log('Не все изображения были зашружены');
+  } else {
+    showAllCards();
+  }
+}
+initializeGame();
