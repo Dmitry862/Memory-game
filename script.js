@@ -6,6 +6,8 @@ let firstCard = null,
   matched = 0,
   moves = 0,
   isGameOver = false,
+  isImagesLoaded = false,
+  isStartButtonClicked = false,
   pairsCount = 4;
 const FLIP_DELAY = 1200;
 
@@ -104,6 +106,10 @@ winButton.textContent = 'Сыграем еще раз?';
 modalWindow.style.display = 'flex';
 startButton.addEventListener('click', (e) => {
   modalWindow.style.display = 'none';
+  isStartButtonClicked = true;
+  if (isImagesLoaded) {
+    showAllCards();
+  }
   if (backgroundMusic.paused) {
     backgroundMusic.currentTime = 0;
     backgroundMusic.loop = true;
@@ -346,14 +352,16 @@ async function initializeGame() {
     return preLoadImage(file);
   });
   const imagesLoaded = await Promise.allSettled(imagePromises);
-  let isImagesLoaded = false;
   const hasFailedImages = imagesLoaded.some((el) => {
     return el.status === 'rejected';
   });
   if (hasFailedImages) {
-    console.log('Не все изображения были зашружены');
+    console.log('Не все изображения были загружены');
   } else {
-    showAllCards();
+    isImagesLoaded = true;
+    if (isStartButtonClicked) {
+      showAllCards();
+    }
   }
 }
 initializeGame();
