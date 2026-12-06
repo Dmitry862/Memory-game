@@ -38,6 +38,7 @@ createElement('div', 'div.wrapper', 'cardPlace');
 const modalWindow = createElement('div', 'div.wrapper', 'modal');
 const modalContent = createElement('div', '.modal', 'modal_content');
 const modalTitle = createElement('p', '.modal_content', 'title_text');
+const errorLoadPicture = createElement('p', '.modal_content', 'error_message');
 const modalMemoryText = createElement('p', '.modal_content', 'memory_text');
 const modalText = createElement('p', '.modal_content', 'modal_content_text');
 const modalSignOff = createElement('p', '.modal_content', 'sign_off');
@@ -78,6 +79,7 @@ const movesElement = createElement(
   'moves',
   `Количество ходов: ${moves}`,
 );
+errorLoadPicture.style.display = 'none';
 
 // звуковые эффекты
 const cardClickSound = new Audio('./sound/card_click.wav');
@@ -105,22 +107,29 @@ winButton.textContent = 'Сыграем еще раз?';
 // клик на кнопке начала и конца игры
 modalWindow.style.display = 'flex';
 startButton.addEventListener('click', (e) => {
-  modalWindow.style.display = 'none';
+  if (isImagesLoaded) {
+    modalWindow.style.display = 'none';
+  }
   isStartButtonClicked = true;
   if (isImagesLoaded) {
     showAllCards();
-  }
-  if (backgroundMusic.paused) {
-    backgroundMusic.currentTime = 0;
-    backgroundMusic.loop = true;
-    backgroundMusic.volume = 0.15;
-    backgroundMusic.play();
+    musicPlay();
   }
 });
 winButton.addEventListener('click', (e) => {
   winWindow.style.display = 'none';
   resetGame();
 });
+
+//функция проигрывания музыки
+function musicPlay() {
+  if (backgroundMusic.paused) {
+    backgroundMusic.currentTime = 0;
+    backgroundMusic.loop = true;
+    backgroundMusic.volume = 0.15;
+    backgroundMusic.play();
+  }
+}
 
 //выбор уровня сложности
 levelSelect.addEventListener('change', (e) => {
@@ -356,11 +365,17 @@ async function initializeGame() {
     return el.status === 'rejected';
   });
   if (hasFailedImages) {
+    errorLoadPicture.style.display = 'block';
+    errorLoadPicture.textContent =
+      'Не удалось загрузить некоторые изображения. Проверьте подключение к интернету и попробуйте обновить страницу';
+    startButton.disabled = true;
     console.log('Не все изображения были загружены');
   } else {
     isImagesLoaded = true;
     if (isStartButtonClicked) {
+      modalWindow.style.display = 'none';
       showAllCards();
+      musicPlay();
     }
   }
 }
