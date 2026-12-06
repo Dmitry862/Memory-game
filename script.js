@@ -109,12 +109,9 @@ modalWindow.style.display = 'flex';
 startButton.addEventListener('click', (e) => {
   if (isImagesLoaded) {
     modalWindow.style.display = 'none';
+    startGame();
   }
   isStartButtonClicked = true;
-  if (isImagesLoaded) {
-    showAllCards();
-    musicPlay();
-  }
 });
 winButton.addEventListener('click', (e) => {
   winWindow.style.display = 'none';
@@ -374,9 +371,13 @@ async function initializeGame() {
     isImagesLoaded = true;
     if (isStartButtonClicked) {
       modalWindow.style.display = 'none';
-      showAllCards();
-      musicPlay();
+      startGame();
     }
   }
 }
 initializeGame();
+
+function startGame() {
+  showAllCards();
+  musicPlay();
+}
