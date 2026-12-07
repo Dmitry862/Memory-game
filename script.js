@@ -10,7 +10,8 @@ let firstCard = null,
   isStartButtonClicked = false,
   pairsCount = 4,
   nextLevel = 4,
-  loadedImages = [];
+  loadedImages = [],
+  currentImageIndex = 0;
 const FLIP_DELAY = 1200;
 
 //функция создания элемента
@@ -302,9 +303,10 @@ function checkMatch() {
         }
         console.log(nextLevel);
       } else if (matched === pairsCount) {
-        winWindow.style.display = 'flex';
+        // winWindow.style.display = 'flex';
         confirmSound.currentTime = 0;
         confirmSound.play();
+        startCarousel();
         isGameOver = true;
       } else {
         rogerSound.currentTime = 0;
@@ -418,4 +420,10 @@ initializeGame();
 function startGame() {
   showAllCards();
   musicPlay();
+}
+
+//старт карусели
+function startCarousel() {
+  carousel.style.display = 'flex';
+  carouselImage.src = loadedImages[0].src;
 }
