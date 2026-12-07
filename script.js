@@ -8,7 +8,8 @@ let firstCard = null,
   isGameOver = false,
   isImagesLoaded = false,
   isStartButtonClicked = false,
-  pairsCount = 4;
+  pairsCount = 4,
+  nextLevel = 4;
 const FLIP_DELAY = 1200;
 
 //функция создания элемента
@@ -115,7 +116,8 @@ startButton.addEventListener('click', (e) => {
 });
 winButton.addEventListener('click', (e) => {
   winWindow.style.display = 'none';
-  resetGame();
+  levelSelect.value = nextLevel;
+  levelSelect.dispatchEvent(new Event('change'));
 });
 
 //функция проигрывания музыки
@@ -271,10 +273,34 @@ function checkMatch() {
       secondCard = null;
       isLocked = false;
       if (matched === pairsCount && pairsCount < 18) {
+        if (pairsCount === 4) {
+          nextLevel = 8;
+          winWindow.style.display = 'flex';
+          winTitle.textContent = 'Level Complete!';
+          winMessage.textContent = `Следующий уровень КМС с 8ю карточками`;
+          winByeMessage.style.display = 'none';
+          winButton.textContent = 'Продолжить';
+        } else if (pairsCount === 8) {
+          nextLevel = 12;
+          winWindow.style.display = 'flex';
+          winTitle.textContent = 'Level Complete!';
+          winMessage.textContent = `Следующий уровень МС с 12ю карточками`;
+          winByeMessage.style.display = 'none';
+          winButton.textContent = 'Продолжить';
+        } else if (pairsCount === 12) {
+          nextLevel = 18;
+          winWindow.style.display = 'flex';
+          winTitle.textContent = 'Level Complete!';
+          winMessage.textContent = `Следующий уровень МСМК с 18ю карточками`;
+          winByeMessage.style.display = 'none';
+          winButton.textContent = 'Продолжить';
+        }
+        console.log(nextLevel);
+      } else if (matched === pairsCount) {
+        winWindow.style.display = 'flex';
         confirmSound.currentTime = 0;
         confirmSound.play();
         isGameOver = true;
-        winWindow.style.display = 'flex';
       } else {
         rogerSound.currentTime = 0;
         rogerSound.play();
