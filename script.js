@@ -427,3 +427,21 @@ function startCarousel() {
   carousel.style.display = 'flex';
   carouselImage.src = loadedImages[0].src;
 }
+
+carouselNext.addEventListener('click', () => {
+  if (currentImageIndex === loadedImages.length - 1) {
+    currentImageIndex = 0;
+  } else {
+    currentImageIndex++;
+  }
+  carouselImage.src = loadedImages[currentImageIndex].src;
+});
+
+carouselPrev.addEventListener('click', () => {
+  if (currentImageIndex === 0) {
+    currentImageIndex = loadedImages.length - 1;
+  } else {
+    currentImageIndex--;
+  }
+  carouselImage.src = loadedImages[currentImageIndex].src;
+});
