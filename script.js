@@ -9,7 +9,8 @@ let firstCard = null,
   isImagesLoaded = false,
   isStartButtonClicked = false,
   pairsCount = 4,
-  nextLevel = 4;
+  nextLevel = 4,
+  loadedImages = [];
 const FLIP_DELAY = 1200;
 
 //функция создания элемента
@@ -81,6 +82,10 @@ const movesElement = createElement(
   `Количество ходов: ${moves}`,
 );
 errorLoadPicture.style.display = 'none';
+const carousel = createElement('div', 'body', 'carousel');
+const carouselImage = createElement('img', carousel, 'carousel_image');
+const carouselPrev = createElement('button', carousel, 'carousel_prev', '←');
+const carouselNext = createElement('button', carousel, 'carousel_next', '→');
 
 // звуковые эффекты
 const cardClickSound = new Audio('./sound/card_click.wav');
@@ -369,7 +374,7 @@ function preLoadImage(file) {
   const loadFilePromise = new Promise((resolve, reject) => {
     const newImg = new Image();
     newImg.addEventListener('load', function () {
-      resolve();
+      resolve(newImg);
     });
     newImg.addEventListener('error', function () {
       reject('Error');
@@ -394,6 +399,13 @@ async function initializeGame() {
     startButton.disabled = true;
     console.log('Не все изображения были загружены');
   } else {
+    loadedImages = imagesLoaded
+      .filter((el) => {
+        return el.status === 'fulfilled';
+      })
+      .map((el) => {
+        return el.value;
+      });
     isImagesLoaded = true;
     if (isStartButtonClicked) {
       modalWindow.style.display = 'none';
