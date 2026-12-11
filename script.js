@@ -11,7 +11,8 @@ let firstCard = null,
   pairsCount = 4,
   nextLevel = 4,
   loadedImages = [],
-  currentImageIndex = 0;
+  currentImageIndex = 0,
+  carouselTimer = null;
 const FLIP_DELAY = 1200;
 
 //функция создания элемента
@@ -87,6 +88,12 @@ const carousel = createElement('div', 'body', 'carousel');
 const carouselImage = createElement('img', carousel, 'carousel_image');
 const carouselPrev = createElement('button', carousel, 'carousel_prev', '←');
 const carouselNext = createElement('button', carousel, 'carousel_next', '→');
+const carouselCloseButton = createElement(
+  'button',
+  carousel,
+  'carousel_close',
+  'x',
+);
 
 // звуковые эффекты
 const cardClickSound = new Audio('./sound/card_click.wav');
@@ -424,24 +431,55 @@ function startGame() {
 
 //старт карусели
 function startCarousel() {
+  currentImageIndex = 0;
   carousel.style.display = 'flex';
   carouselImage.src = loadedImages[0].src;
+  if (carouselTimer === null) {
+    carouselTimer = setInterval(showNextImage, 4000);
+  }
+}
+
+// стоп карусели
+function stopCarousel() {
+  clearInterval(carouselTimer);
+  carouselTimer = null;
 }
 
 carouselNext.addEventListener('click', () => {
-  if (currentImageIndex === loadedImages.length - 1) {
-    currentImageIndex = 0;
-  } else {
-    currentImageIndex++;
-  }
-  carouselImage.src = loadedImages[currentImageIndex].src;
+  showNextImage();
+  restartCarouselTimer();
+});
+carouselPrev.addEventListener('click', () => {
+  showPrevImage();
+  restartCarouselTimer();
 });
 
-carouselPrev.addEventListener('click', () => {
+//функция показа предыдущей фотографии
+function showPrevImage() {
   if (currentImageIndex === 0) {
     currentImageIndex = loadedImages.length - 1;
   } else {
     currentImageIndex--;
   }
   carouselImage.src = loadedImages[currentImageIndex].src;
+}
+
+//функция показа карусели
+function showNextImage() {
+  if (currentImageIndex === loadedImages.length - 1) {
+    currentImageIndex = 0;
+  } else {
+    currentImageIndex++;
+  }
+  carouselImage.src = loadedImages[currentImageIndex].src;
+}
+carouselCloseButton.addEventListener('click', () => {
+  stopCarousel();
+  carousel.style.display = 'none';
 });
+
+//функция рестарт таймера карусели
+function restartCarouselTimer() {
+  stopCarousel();
+  carouselTimer = setInterval(showNextImage, 4000);
+}
