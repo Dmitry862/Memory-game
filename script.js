@@ -312,6 +312,8 @@ function checkMatch() {
           winMessage.textContent = `Следующий уровень КМС с 8ю карточками`;
           winByeMessage.style.display = 'none';
           winButton.textContent = 'Продолжить';
+          confirmSound.currentTime = 0;
+          confirmSound.play();
         } else if (pairsCount === 8) {
           nextLevel = 12;
           winWindow.style.display = 'flex';
@@ -319,6 +321,8 @@ function checkMatch() {
           winMessage.textContent = `Следующий уровень МС с 12ю карточками`;
           winByeMessage.style.display = 'none';
           winButton.textContent = 'Продолжить';
+          confirmSound.currentTime = 0;
+          confirmSound.play();
         } else if (pairsCount === 12) {
           nextLevel = 18;
           winWindow.style.display = 'flex';
@@ -326,6 +330,8 @@ function checkMatch() {
           winMessage.textContent = `Следующий уровень МСМК с 18ю карточками`;
           winByeMessage.style.display = 'none';
           winButton.textContent = 'Продолжить';
+          confirmSound.currentTime = 0;
+          confirmSound.play();
         }
         console.log(nextLevel);
       } else if (matched === pairsCount) {
@@ -509,4 +515,5 @@ restartButton.addEventListener('click', () => {
 });
 finishButton.addEventListener('click', () => {
   finalWindow.style.display = 'none';
+  backgroundMusic.pause();
 });
