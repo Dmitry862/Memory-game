@@ -53,6 +53,13 @@ const winTitle = createElement('p', '.win_content', 'win_title');
 const winMessage = createElement('p', '.win_content', 'win_message');
 const winByeMessage = createElement('p', '.win_content', 'win_bye_message');
 const winButton = createElement('p', '.win_content', 'win_btn');
+const finalWindow = createElement('div', 'div.wrapper', 'final_window');
+const finalContent = createElement('div', '.final_window', 'final_content');
+const finalTitle = createElement('p', '.final_content', 'final_title');
+const finalMessage = createElement('p', '.final_content', 'final_message');
+const finalAction = createElement('div', '.final_content', 'final_action');
+const restartButton = createElement('button', '.final_action', 'restart_btn');
+const finishButton = createElement('button', '.final_action', 'finish_btn');
 const levelSelect = createElement('select', '.game_info', 'level');
 const easyOption = createElement('option', 'select.level', null, '1й разряд');
 easyOption.value = 4;
@@ -115,8 +122,15 @@ winTitle.textContent = 'You Win!';
 winMessage.textContent =
   'Отличная работа! Поздравляю! Все пары найдены! Память не подвела. Как и в эфире здесь важны терпение, внимание и немного удачи. Здорово, что мы снова встретились, пусть и за карточной игрой. ';
 winByeMessage.textContent =
-  'Ну а если надоели рожи на фото, то 73!Удачи!Пока ;-)';
-winButton.textContent = 'Сыграем еще раз?';
+  'А теперь немного приятных воспоминаний! До новых встреч в эфире. 73! Удачи! Пока ;-)';
+winButton.textContent = 'Посмотреть фотографии';
+
+//собержимое окна Final
+finalTitle.textContent = 'До новых встреч!';
+finalMessage.textContent =
+  'Спасибо, что стали частью этого небольшого путешествия в прошлое. Надеюсь, эти фотографии пробудили приятные воспоминания о наших встречах, поездках и незабываемых моментах в эфире.Пусть расстояния не мешают нам оставаться на связи. До новых встреч в эфире! 73!';
+restartButton.textContent = 'Сыграть еще раз?';
+finishButton.textContent = 'Завершить';
 
 // клик на кнопке начала и конца игры
 modalWindow.style.display = 'flex';
@@ -128,6 +142,11 @@ startButton.addEventListener('click', (e) => {
   isStartButtonClicked = true;
 });
 winButton.addEventListener('click', (e) => {
+  if (matched === pairsCount && pairsCount === 18) {
+    winWindow.style.display = 'none';
+    startCarousel();
+    return;
+  }
   winWindow.style.display = 'none';
   levelSelect.value = nextLevel;
   levelSelect.dispatchEvent(new Event('change'));
@@ -310,10 +329,9 @@ function checkMatch() {
         }
         console.log(nextLevel);
       } else if (matched === pairsCount) {
-        // winWindow.style.display = 'flex';
+        winWindow.style.display = 'flex';
         confirmSound.currentTime = 0;
         confirmSound.play();
-        startCarousel();
         isGameOver = true;
       } else {
         rogerSound.currentTime = 0;

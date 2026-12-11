@@ -144,7 +144,8 @@ body::before {
   align-items: center;
 }
 .modal_content,
-.win_content {
+.win_content,
+.final_content {
   max-width: 850px;
   width: 70%;
   background-color: #f2ebdd;
@@ -166,7 +167,9 @@ body::before {
   }
 }
 .start_btn,
-.win_btn {
+.win_btn,
+.restart_btn,
+.finish_btn {
   background-color: #263b52;
   font-size: 18px;
   padding: 14px 28px;
@@ -186,7 +189,8 @@ img {
   object-fit: cover;
 }
 
-.title_text {
+.title_text,
+.final_title {
   display: flex;
   justify-content: center;
   font-size: 3rem;
@@ -195,11 +199,15 @@ img {
   font-style: italic;
 }
 .memory_text,
-.win_message {
+.win_message,
+.final_message {
   text-indent: 2rem;
   font-size: 1.5rem;
   padding: 1rem;
   font-style: italic;
+}
+.final_message {
+  text-align: center;
 }
 .modal_content_text,
 .win_bye_message {
@@ -297,6 +305,26 @@ footer {
   .grid-nine {
     grid-template-columns: repeat(4, 1fr);
   }
+  .final_content {
+    max-height: 100dvh;
+    height: 95%;
+    padding: 14px;
+  }
+  .final_action {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .final_title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  .final_message {
+    font-size: 1.25rem;
+  }
+  .restart_btn,
+  .finish_btn {
+    font-size: 16px;
+  }
 }
 
 .carousel {
@@ -369,4 +397,19 @@ footer {
 .carousel_close:hover {
   background-color: #e5c58b;
   color: #263b43;
+}
+.final_window {
+  background-color: rgba(1, 0, 0, 0.3);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+.final_action {
+  display: flex;
+  margin: 0;
+  justify-content: space-between;
 }
