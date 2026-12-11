@@ -144,11 +144,21 @@ body::before {
   align-items: center;
 }
 .modal_content,
-.win_content,
-.final_content {
+.win_content {
   max-width: 850px;
   width: 70%;
   background-color: #f2ebdd;
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  animation: modalAppear 2s ease;
+}
+.final_content {
+  max-width: 850px;
+  width: 70%;
+  background-color: #bbb29d;
   border-radius: 15px;
   padding: 30px;
   display: flex;

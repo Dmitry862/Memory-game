@@ -494,6 +494,7 @@ function showNextImage() {
 carouselCloseButton.addEventListener('click', () => {
   stopCarousel();
   carousel.style.display = 'none';
+  finalWindow.style.display = 'flex';
 });
 
 //функция рестарт таймера карусели
@@ -501,3 +502,11 @@ function restartCarouselTimer() {
   stopCarousel();
   carouselTimer = setInterval(showNextImage, 4000);
 }
+
+restartButton.addEventListener('click', () => {
+  finalWindow.style.display = 'none';
+  startGame();
+});
+finishButton.addEventListener('click', () => {
+  finalWindow.style.display = 'none';
+});
