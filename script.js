@@ -269,7 +269,10 @@ function handleCardClick(event) {
   if (isGameOver) return;
   cardClickSound.currentTime = 0;
   cardClickSound.volume = 0.7;
-  cardClickSound.play();
+  // cardClickSound.play();
+  cardClickSound.play().catch((error) => {
+    console.log('Ошибка cardClickSound:', error);
+  });
   openCard(card);
   if (firstCard === null) {
     firstCard = card;
